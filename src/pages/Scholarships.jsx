@@ -39,7 +39,7 @@ const Scholarships = () => {
       id: 1,
       name: 'Knight-Hennessy Scholars Program',
       country: 'USA',
-      amount: 'Fully Funded',
+      amount: 'Fully Funded ($300,000+)',
       deadline: 'Jan 3, 2026',
       level: 'Masters, PhD',
       university: 'Stanford University',
@@ -53,7 +53,7 @@ const Scholarships = () => {
       id: 2,
       name: 'Chevening Scholarship',
       country: 'UK',
-      amount: 'Full Funding',
+      amount: 'Full Funding (£50,000+)',
       deadline: 'Nov 7, 2025',
       level: 'Masters',
       university: 'All UK Universities',
@@ -67,7 +67,7 @@ const Scholarships = () => {
       id: 3,
       name: 'Australia Awards Scholarship',
       country: 'Australia',
-      amount: 'Fully Funded',
+      amount: 'Fully Funded (A$300,000+)',
       deadline: 'Apr 30, 2025',
       level: 'Masters, PhD',
       university: 'Australian Universities',
@@ -81,7 +81,7 @@ const Scholarships = () => {
       id: 4,
       name: 'Gates Cambridge Scholarship',
       country: 'UK',
-      amount: 'Full Funding',
+      amount: 'Full Funding (£60,000+)',
       deadline: 'Oct 11, 2025',
       level: 'PhD',
       university: 'University of Cambridge',
@@ -95,7 +95,7 @@ const Scholarships = () => {
       id: 5,
       name: 'Fulbright Scholarship',
       country: 'USA',
-      amount: 'Fully Funded',
+      amount: 'Fully Funded ($50,000+)',
       deadline: 'Feb 28, 2025',
       level: 'Masters, PhD',
       university: 'US Universities',
@@ -109,7 +109,7 @@ const Scholarships = () => {
       id: 6,
       name: 'Rhodes Scholarship',
       country: 'UK',
-      amount: 'Fully Funded',
+      amount: 'Fully Funded (£70,000+)',
       deadline: 'Jul 31, 2025',
       level: 'Masters, PhD',
       university: 'University of Oxford',
@@ -123,7 +123,7 @@ const Scholarships = () => {
       id: 7,
       name: 'Commonwealth Scholarship',
       country: 'UK',
-      amount: 'Fully Funded',
+      amount: 'Fully Funded (£40,000+)',
       deadline: 'Dec 18, 2024',
       level: 'Masters, PhD',
       university: 'UK Universities',
@@ -137,7 +137,7 @@ const Scholarships = () => {
       id: 8,
       name: 'Endeavour Scholarships',
       country: 'Australia',
-      amount: 'Full Funding',
+      amount: 'Full Funding (A$250,000+)',
       deadline: 'Jun 30, 2025',
       level: 'Masters, PhD',
       university: 'Australian Universities',
@@ -173,6 +173,15 @@ const Scholarships = () => {
       'Australia': '🇦🇺',
     };
     return flags[country] || '🌍';
+  };
+
+  const getCountryCurrency = (country) => {
+    const currencies = { 
+      'USA': '$', 
+      'UK': '£', 
+      'Australia': 'A$',
+    };
+    return currencies[country] || '$';
   };
 
   const levelOptions = [
@@ -277,7 +286,7 @@ const Scholarships = () => {
                 </Typography>
                 <Stack spacing={2}>
                   {[
-                    '✓ 95% Success Rate in Scholarship Applications',
+                    '✓ 90 Success Rate in Scholarship Applications',
                     '✓ 500+ Students Successfully Funded',
                     '✓ Personalized Application Strategy',
                     '✓ Expert Essay & SOP Review',
@@ -369,7 +378,7 @@ const Scholarships = () => {
               <Chip
                 key={country}
                 icon={<FlagIcon />}
-                label={country}
+                label={`${country} (${getCountryCurrency(country)})`}
                 sx={{
                   bgcolor: `${getCountryColor(country)}10`,
                   color: getCountryColor(country),
@@ -595,9 +604,9 @@ const Scholarships = () => {
           
           <Grid container spacing={4}>
             {[
-              { number: 'Rs.50Cr+', label: 'Total Scholarship Secured', color: '#00b894' },
+              { number: '$5M+', label: 'Total Scholarship Secured', color: '#00b894' },
               { number: '500+', label: 'Students Successfully Funded', color: '#3498db' },
-              { number: '95%', label: 'Application Success Rate', color: '#9b59b6' },
+              { number: '90%', label: 'Application Success Rate', color: '#9b59b6' },
               { number: '100+', label: 'Partner Universities', color: '#f39c12' },
             ].map((stat, index) => (
               <Grid item xs={6} md={3} key={index}>

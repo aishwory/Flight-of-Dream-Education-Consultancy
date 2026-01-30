@@ -38,23 +38,29 @@ const Programs = () => {
       name: 'United States',
       color: '#3C3B6E',
       key: 'usa',
+      currency: 'USD',
+      flag: '🇺🇸',
+      countryCode: 'US',
       programs: [
-        { name: 'Bachelor\'s Degree', duration: '4 years', fee: 'NPR 30-70 Lakhs/year', intake: 'August, January' },
-        { name: 'Master\'s Degree', duration: '2 years', fee: 'NPR 40-90 Lakhs/year', intake: 'August, January' },
+        { name: 'Bachelor\'s Degree', duration: '4 years', fee: '$30,000 - $70,000/year', intake: 'August, January' },
+        { name: 'Master\'s Degree', duration: '2 years', fee: '$40,000 - $90,000/year', intake: 'August, January' },
         { name: 'Doctoral Programs', duration: '5-7 years', fee: 'Fully Funded with Stipend', intake: 'August' },
-        { name: 'Associate Degree', duration: '2 years', fee: 'NPR 15-30 Lakhs/year', intake: 'August, January, May' },
+        { name: 'Associate Degree', duration: '2 years', fee: '$15,000 - $30,000/year', intake: 'August, January, May' },
       ],
-      requirements: ['IELTS 6.5+ or TOEFL 80+', 'SAT for Undergrad', 'GRE for Masters', 'Bank Balance NPR 40+ Lakhs', 'I-20 Form'],
+      requirements: ['IELTS 6.5+ or TOEFL 80+', 'SAT for Undergrad', 'GRE for Masters', 'Bank Balance $40,000+', 'I-20 Form'],
     },
     uk: {
       name: 'United Kingdom',
       color: '#C8102E',
       key: 'uk',
+      currency: 'GBP',
+      flag: '🇬🇧',
+      countryCode: 'UK',  // Changed from GB to UK
       programs: [
-        { name: 'Foundation Program', duration: '1 year', fee: 'NPR 15-25 Lakhs', intake: 'September, January' },
-        { name: 'Bachelor\'s Degree', duration: '3 years', fee: 'NPR 25-45 Lakhs/year', intake: 'September' },
-        { name: 'Master\'s Degree', duration: '1 year', fee: 'NPR 30-50 Lakhs', intake: 'September, January' },
-        { name: 'MBA Programs', duration: '1-2 years', fee: 'NPR 50-80 Lakhs', intake: 'September' },
+        { name: 'Foundation Program', duration: '1 year', fee: '£15,000 - £25,000', intake: 'September, January' },
+        { name: 'Bachelor\'s Degree', duration: '3 years', fee: '£25,000 - £45,000/year', intake: 'September' },
+        { name: 'Master\'s Degree', duration: '1 year', fee: '£30,000 - £50,000', intake: 'September, January' },
+        { name: 'MBA Programs', duration: '1-2 years', fee: '£50,000 - £80,000', intake: 'September' },
       ],
       requirements: ['IELTS 6.0-7.0', 'Personal Statement', 'Academic References', 'CAS Letter', 'Test Certificate'],
     },
@@ -62,10 +68,13 @@ const Programs = () => {
       name: 'Australia',
       color: '#00843D',
       key: 'australia',
+      currency: 'AUD',
+      flag: '🇦🇺',
+      countryCode: 'AU',
       programs: [
-        { name: 'Vocational Courses', duration: '1-2 years', fee: 'NPR 12-25 Lakhs/year', intake: 'February, July' },
-        { name: 'Bachelor\'s Degree', duration: '3-4 years', fee: 'NPR 35-55 Lakhs/year', intake: 'February, July' },
-        { name: 'Master\'s Degree', duration: '1.5-2 years', fee: 'NPR 40-65 Lakhs/year', intake: 'February, July' },
+        { name: 'Vocational Courses', duration: '1-2 years', fee: 'A$12,000 - A$25,000/year', intake: 'February, July' },
+        { name: 'Bachelor\'s Degree', duration: '3-4 years', fee: 'A$35,000 - A$55,000/year', intake: 'February, July' },
+        { name: 'Master\'s Degree', duration: '1.5-2 years', fee: 'A$40,000 - A$65,000/year', intake: 'February, July' },
         { name: 'Post-Study Work Rights', duration: '2-4 years', fee: 'N/A', intake: 'After Graduation' },
       ],
       requirements: ['IELTS 6.0-6.5', 'Genuine Temporary Entrant', 'Health Insurance (OSHC)', 'Confirmation of Enrollment', 'Financial Proof'],
@@ -81,7 +90,9 @@ const Programs = () => {
       country: { 
         name: country.name, 
         color: country.color,
-        key: country.key
+        key: country.key,
+        currency: country.currency,
+        countryCode: country.countryCode
       }, 
       program 
     });
@@ -89,7 +100,6 @@ const Programs = () => {
   };
 
   const handleDownloadPDF = (countryName, programName, requirements) => {
-    // Create a simple text file with requirements
     const element = document.createElement('a');
     const requirementsText = requirements.join('\n• ');
     const text = `Flight of Dreams - Study Abroad Program Requirements\n\nProgram: ${programName}\nCountry: ${countryName}\n\nRequirements:\n• ${requirementsText}\n\nContact us for more information: info@flightofdreams.com`;
@@ -100,6 +110,16 @@ const Programs = () => {
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
+  };
+
+  // Format country code for display
+  const formatCountryCode = (code) => {
+    const mapping = {
+      'GB': 'UK',
+      'US': 'USA',
+      'AU': 'AUS'
+    };
+    return mapping[code] || code;
   };
 
   return (
@@ -207,7 +227,7 @@ const Programs = () => {
                 key={key}
                 label={
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <span>{key === 'usa' ? '🇺🇸' : key === 'uk' ? '🇬🇧' : '🇦🇺'}</span>
+                    <span>{country.flag}</span>
                     <span>{country.name}</span>
                   </Box>
                 } 
@@ -244,7 +264,7 @@ const Programs = () => {
                         mr: 2,
                         fontSize: '2rem'
                       }}>
-                        {key === 'usa' ? '🇺🇸' : key === 'uk' ? '🇬🇧' : '🇦🇺'}
+                        {country.flag}
                       </Box>
                       <Box>
                         <Typography variant="h4" sx={{ 
@@ -441,7 +461,7 @@ const Programs = () => {
                       {selectedProgram.program.name}
                     </Typography>
                     <Typography variant="h6" sx={{ color: '#666' }}>
-                      Study in {selectedProgram.country.name}
+                      Study in {selectedProgram.country.name} ({formatCountryCode(selectedProgram.country.countryCode)})
                     </Typography>
                   </Box>
                   <IconButton 
